@@ -1,0 +1,44 @@
+title: "검정력과 표본 크기"
+name: samplesize
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: LayoutBox
+  margin: large
+  children:
+  - type: ComboBox
+    name: design
+  - type: ComboBox
+    name: solve
+  - type: TextBox
+    name: delta
+    format: number
+  - type: TextBox
+    name: n
+    format: number
+  - type: TextBox
+    name: power
+    format: number
+  - type: TextBox
+    name: alpha
+    format: number
+  - type: TextBox
+    name: ptreat
+    format: number
+  - type: TextBox
+    name: r2w
+    format: number
+  - type: TextBox
+    name: m
+    format: number
+  - type: TextBox
+    name: icc
+    format: number
+  - type: TextBox
+    name: r2b
+    format: number
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: apa

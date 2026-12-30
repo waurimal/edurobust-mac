@@ -1,0 +1,85 @@
+---
+name: equiv
+title: "동등성 검정"
+jrs: '1.1'
+items:
+    - name: msg
+      title: "알림"
+      type: Html
+      visible: false
+    - name: desc
+      title: "기술통계"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "집단"
+          type: text
+        - name: n
+          title: "인원"
+          type: integer
+        - name: m
+          title: "평균"
+          type: number
+        - name: sd
+          title: "표준편차"
+          type: number
+    - name: est
+      title: "평균 차이와 신뢰구간"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "비교"
+          type: text
+        - name: est
+          title: "차이"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: l1
+          title: "좁은 구간 하한"
+          type: number
+        - name: u1
+          title: "좁은 구간 상한"
+          type: number
+        - name: l2
+          title: "넓은 구간 하한"
+          type: number
+        - name: u2
+          title: "넓은 구간 상한"
+          type: number
+        - name: d
+          title: "효과크기 d"
+          type: number
+    - name: test
+      title: "차이 검정과 동등성 검정"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "물음"
+          type: text
+        - name: t
+          title: "t"
+          type: number
+        - name: df
+          title: "자유도"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: cplot
+      title: "평균 차이와 동등 범위"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 260
+      renderFun: .cplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

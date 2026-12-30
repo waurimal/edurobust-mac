@@ -1,0 +1,70 @@
+---
+name: ivsens
+title: "도구변수의 민감도"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "도구변수 분석의 가정이 조금 깨지면 결론이 얼마나 달라지는지 구한다. 도구와 결과를 함께 움직이는 재지 못한 변수의 강건성 값과, 도구가 결과를 바로 바꾸는 경우를 보여 준다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "처치 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: inst
+      title: "도구변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: bench
+      title: "기준으로 삼을 통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: kmax
+      title: "기준 변수의 몇 배까지"
+      type: Integer
+      default: 3
+      min: 1
+      max: 10
+    - name: grid
+      title: "재지 못한 변수의 설명 비율(%)"
+      type: String
+      default: "1, 2, 5"
+    - name: gmax
+      title: "그림에서 배제 조건을 어길 최대 크기(0 = 자동)"
+      type: Number
+      default: 0
+      min: 0
+      max: 1000000
+    - name: minfs
+      title: "1단계의 강건성도 함께 따지기"
+      type: Bool
+      default: true
+    - name: plot
+      title: "그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

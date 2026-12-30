@@ -1,0 +1,75 @@
+---
+name: assume
+title: "가정 바꾸어 보기"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "이상치, 결측, 측정오차에 대한 가정을 바꾸면 회귀계수가 얼마나 달라지는지 한 표에 모은다. 몇 사람을 빼면 결론이 바뀌는지도 찾는다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "관심 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: rel
+      title: "신뢰도를 바꿀 통제변수 (선택)"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: outl
+      title: "이상치와 영향이 큰 사람"
+      type: Bool
+      default: true
+    - name: miss
+      title: "결측 가정(다중대체)"
+      type: Bool
+      default: true
+    - name: who
+      title: "대체값을 옮길 사람"
+      type: List
+      options:
+        - name: all
+          title: "결과가 결측인 모두"
+        - name: one
+          title: "관심 변수의 값이 큰 집단만"
+      default: all
+    - name: deltas
+      title: "대체값을 옮길 크기(표준편차의 배수)"
+      type: String
+      default: "-0.5, -0.2, 0.2, 0.5"
+    - name: rels
+      title: "바꾸어 볼 신뢰도"
+      type: String
+      default: "0.9, 0.8, 0.7"
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: plot
+      title: "그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

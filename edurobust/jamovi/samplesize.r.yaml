@@ -1,0 +1,42 @@
+---
+name: samplesize
+title: "검정력과 표본 크기"
+jrs: '1.1'
+items:
+    - name: tab
+      title: "결과"
+      type: Table
+      rows: 0
+      columns:
+        - name: q
+          title: "내용"
+          type: text
+        - name: val
+          title: "값"
+          type: number
+    - name: grid
+      title: "효과크기에 따라 필요한 표본"
+      type: Table
+      rows: 0
+      columns:
+        - name: d
+          title: "효과크기"
+          type: number
+        - name: n
+          title: "필요한 단위 수"
+          type: integer
+        - name: tot
+          title: "학생 수"
+          type: integer
+    - name: pplot
+      title: "검정력 곡선"
+      type: Image
+      visible: (plot)
+      width: 520
+      height: 340
+      renderFun: .pplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

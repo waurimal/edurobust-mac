@@ -1,0 +1,14 @@
+Package: edurobust
+Type: Package
+Title: Trustworthy Quantitative Research Tools for jamovi
+Version: 0.3.2
+Author: Hyunseok Kwak
+Maintainer: Hyunseok Kwak <noreply@example.com>
+Description: Analyses used in the textbook "Trustworthy Quantitative Research
+        with jamovi & EduRobust": false positives and researcher
+        degrees of freedom, power, equivalence tests, sensitivity analysis,
+        multiverse analysis and specification curves.
+License: GPL (>= 2)
+Encoding: UTF-8
+LazyData: false
+Imports: jmvcore (>= 2.3.0), R6, ggplot2, gtable

@@ -1,0 +1,72 @@
+---
+name: overturn
+title: "결론을 뒤집는 조건"
+jrs: '1.1'
+items:
+    - name: msg
+      title: "알림"
+      type: Html
+      visible: false
+    - name: main
+      title: "기준이 되는 분석"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "변수"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: t
+          title: "t"
+          type: number
+        - name: df
+          title: "자유도"
+          type: integer
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: n
+          title: "인원"
+          type: integer
+    - name: tab
+      title: "결론을 뒤집는 조건"
+      type: Table
+      rows: 0
+      columns:
+        - name: m
+          title: "지표"
+          type: text
+        - name: q
+          title: "단위"
+          type: text
+        - name: v
+          title: "값"
+          type: text
+        - name: w
+          title: "뜻"
+          type: text
+    - name: ost
+      title: "통제변수를 넣을 때 달라진 추정값"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "모형"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: r2
+          title: "R²"
+          type: number
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

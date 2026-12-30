@@ -1,0 +1,106 @@
+title: "멀티버스와 명세곡선"
+name: multiverse
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: "결과 변수 (여럿이면 갈림길)"
+    children:
+    - type: VariablesListBox
+      name: deps
+      isTarget: true
+  - type: TargetLayoutBox
+    label: "관심 변수 (여럿이면 갈림길)"
+    children:
+    - type: VariablesListBox
+      name: xs
+      isTarget: true
+  - type: TargetLayoutBox
+    label: "항상 넣을 통제변수"
+    children:
+    - type: VariablesListBox
+      name: fixed
+      isTarget: true
+  - type: TargetLayoutBox
+    label: "넣거나 빼 볼 통제변수"
+    children:
+    - type: VariablesListBox
+      name: covs
+      isTarget: true
+  - type: TargetLayoutBox
+    label: "군집 변수 (선택)"
+    children:
+    - type: VariablesListBox
+      name: cluster
+      isTarget: true
+      maxItemCount: 1
+- type: LayoutBox
+  margin: large
+  children:
+  - type: ComboBox
+    name: mode
+  - type: TextBox
+    name: excl
+    format: string
+    width: largest
+  - type: Label
+    label: "이상치 처리(결과 변수)"
+  - type: CheckBox
+    name: o_none
+  - type: CheckBox
+    name: o_sd3
+  - type: CheckBox
+    name: o_sd25
+  - type: CheckBox
+    name: o_iqr
+  - type: CheckBox
+    name: o_wins
+  - type: Label
+    label: "결측 처리(관심 변수·통제변수)"
+  - type: CheckBox
+    name: m_cc
+  - type: CheckBox
+    name: m_same
+  - type: CheckBox
+    name: m_mi
+  - type: Label
+    label: "군집 처리(군집 변수를 넣었을 때)"
+  - type: CheckBox
+    name: c_cr
+  - type: CheckBox
+    name: c_ri
+  - type: CheckBox
+    name: c_fe
+  - type: Label
+    label: "계산과 출력"
+  - type: ComboBox
+    name: std
+  - type: CheckBox
+    name: hc
+  - type: CheckBox
+    name: joint
+  - type: TextBox
+    name: reps
+    format: number
+  - type: TextBox
+    name: maxspec
+    format: number
+  - type: TextBox
+    name: seed
+    format: number
+  - type: CheckBox
+    name: showcurve
+  - type: CheckBox
+    name: showdist
+  - type: CheckBox
+    name: showlist
+  - type: TextBox
+    name: nshow
+    format: number
+  - type: CheckBox
+    name: apa

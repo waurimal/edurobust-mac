@@ -1,0 +1,54 @@
+---
+name: sens
+title: "재지 못한 변수의 민감도"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "재지 못한 혼재변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "처치 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: bench
+      title: "기준으로 삼을 통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: kmax
+      title: "기준 변수의 몇 배까지"
+      type: Integer
+      default: 3
+      min: 1
+      max: 10
+    - name: ev
+      title: "E-값"
+      type: Bool
+      default: true
+    - name: plot
+      title: "등고선 그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

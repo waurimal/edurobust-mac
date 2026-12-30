@@ -1,0 +1,43 @@
+title: "연구자의 자유도"
+name: freedom
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: n
+    format: number
+  - type: TextBox
+    name: d
+    format: number
+  - type: Label
+    label: "써 볼 선택지"
+  - type: CheckBox
+    name: u_y
+  - type: CheckBox
+    name: u_s
+  - type: CheckBox
+    name: u_x
+  - type: CheckBox
+    name: u_w
+  - type: Label
+    label: "세부 설정"
+  - type: TextBox
+    name: add
+    format: number
+  - type: TextBox
+    name: rho
+    format: number
+  - type: TextBox
+    name: reps
+    format: number
+  - type: TextBox
+    name: seed
+    format: number
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: apa

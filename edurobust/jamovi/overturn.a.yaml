@@ -1,0 +1,103 @@
+---
+name: overturn
+title: "결론을 뒤집는 조건"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "결론이 뒤집히려면 무엇이 얼마나 필요한지 네 가지 지표(영향의 문턱값, 바꿔야 할 사례 수, 계수의 안정성, E-값)로 구한다. 자료 대신 논문에 실린 숫자를 넣어도 된다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: z
+      title: "관심 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: covs
+      title: "통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: mode
+      title: "입력"
+      type: List
+      options:
+        - name: data
+          title: "자료"
+        - name: numbers
+          title: "논문의 숫자"
+      default: data
+    - name: alpha
+      title: "유의수준"
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.2
+    - name: rmult
+      title: "R²의 상한(통제한 뒤 R²의 몇 배)"
+      type: Number
+      default: 1.3
+      min: 1
+      max: 10
+    - name: est
+      title: "추정값"
+      type: Number
+      default: 3
+      min: -1000000
+      max: 1000000
+    - name: se
+      title: "표준오차"
+      type: Number
+      default: 1
+      min: 0
+      max: 1000000
+    - name: n
+      title: "표본 크기"
+      type: Integer
+      default: 200
+      min: 5
+      max: 100000000
+    - name: k
+      title: "통제변수의 수"
+      type: Integer
+      default: 3
+      min: 0
+      max: 10000
+    - name: sd
+      title: "결과 변수의 표준편차(모르면 0)"
+      type: Number
+      default: 0
+      min: 0
+      max: 1000000
+    - name: b0
+      title: "통제하기 전의 추정값"
+      type: Number
+      default: 0
+      min: -1000000
+      max: 1000000
+    - name: r0
+      title: "통제하기 전의 R²"
+      type: Number
+      default: 0
+      min: 0
+      max: 1
+    - name: r1
+      title: "통제한 뒤의 R²(모르면 0)"
+      type: Number
+      default: 0
+      min: 0
+      max: 1
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

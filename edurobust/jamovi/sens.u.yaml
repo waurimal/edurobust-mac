@@ -1,0 +1,48 @@
+title: "재지 못한 변수의 민감도"
+name: sens
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: "결과 변수"
+    children:
+    - type: VariablesListBox
+      name: dep
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "처치 변수"
+    children:
+    - type: VariablesListBox
+      name: z
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "통제변수"
+    children:
+    - type: VariablesListBox
+      name: covs
+      isTarget: true
+  - type: TargetLayoutBox
+    label: "기준으로 삼을 통제변수"
+    children:
+    - type: VariablesListBox
+      name: bench
+      isTarget: true
+- type: LayoutBox
+  margin: large
+  children:
+  - type: TextBox
+    name: kmax
+    format: number
+  - type: CheckBox
+    name: ev
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: apa

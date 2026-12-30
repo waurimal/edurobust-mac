@@ -1,0 +1,166 @@
+---
+name: multiverse
+title: "멀티버스와 명세곡선"
+jrs: '1.1'
+items:
+    - name: msg
+      title: "알림"
+      type: Html
+      visible: false
+    - name: fork
+      title: "분석의 갈림길"
+      type: Table
+      rows: 0
+      columns:
+        - name: d
+          title: "결정"
+          type: text
+        - name: o
+          title: "선택지"
+          type: text
+        - name: n
+          title: "선택지 수"
+          type: integer
+    - name: summ
+      title: "멀티버스 요약"
+      type: Table
+      rows: 0
+      columns:
+        - name: q
+          title: "내용"
+          type: text
+        - name: v
+          title: "값"
+          type: text
+    - name: curve
+      title: "명세곡선"
+      type: Image
+      visible: (showcurve)
+      width: 680
+      height: 460
+      renderFun: .curve
+    - name: dist
+      title: "추정값의 분포"
+      type: Image
+      visible: (showdist)
+      width: 560
+      height: 340
+      renderFun: .dist
+    - name: infl
+      title: "결정별 영향"
+      type: Table
+      rows: 0
+      columns:
+        - name: d
+          title: "결정"
+          type: text
+        - name: r2
+          title: "설명 비율(%)"
+          type: number
+        - name: rng
+          title: "평균 추정값의 차이"
+          type: number
+        - name: big
+          title: "추정값이 큰 선택"
+          type: text
+        - name: small
+          title: "추정값이 작은 선택"
+          type: text
+    - name: opts
+      title: "선택지별 추정값"
+      type: Table
+      rows: 0
+      columns:
+        - name: d
+          title: "결정"
+          type: text
+        - name: o
+          title: "선택지"
+          type: text
+        - name: n
+          title: "조합의 수"
+          type: integer
+        - name: med
+          title: "중앙값"
+          type: number
+        - name: mn
+          title: "최솟값"
+          type: number
+        - name: mx
+          title: "최댓값"
+          type: number
+        - name: sg
+          title: "p < .05 (%)"
+          type: number
+    - name: joint
+      title: "곡선 전체의 검정"
+      type: Table
+      visible: (joint)
+      rows: 0
+      columns:
+        - name: s
+          title: "통계량"
+          type: text
+        - name: ob
+          title: "관찰값"
+          type: number
+        - name: nu
+          title: "효과가 없을 때의 95%"
+          type: number
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+    - name: spec
+      title: "조합 목록"
+      type: Table
+      visible: (showlist)
+      rows: 0
+      columns:
+        - name: k
+          title: "순위"
+          type: integer
+        - name: dep
+          title: "결과 변수"
+          type: text
+        - name: x
+          title: "관심 변수"
+          type: text
+        - name: cv
+          title: "바꾼 통제변수"
+          type: text
+        - name: out
+          title: "이상치"
+          type: text
+        - name: mis
+          title: "결측"
+          type: text
+        - name: cl
+          title: "군집"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: n
+          title: "인원"
+          type: integer
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

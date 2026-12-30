@@ -1,0 +1,56 @@
+---
+name: chance
+title: "우연의 세계"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "두 집단을 비교하는 연구를 수천 편 모의로 하여, 유의한 결과 가운데 효과가 정말 있는 비율과 유의한 연구에서 효과크기가 부풀려지는 정도를 보여 준다. 자료가 필요 없다."
+options:
+    - name: data
+      type: Data
+    - name: d
+      title: "참 효과크기(효과가 있는 연구)"
+      type: Number
+      default: 0.3
+      min: 0
+      max: 3
+    - name: share
+      title: "효과가 있는 연구의 비율(%)"
+      type: Number
+      default: 30
+      min: 0
+      max: 100
+    - name: n
+      title: "집단마다 인원"
+      type: Integer
+      default: 30
+      min: 3
+      max: 10000
+    - name: k
+      title: "연구의 수"
+      type: Integer
+      default: 1000
+      min: 100
+      max: 100000
+    - name: alpha
+      title: "유의수준"
+      type: Number
+      default: 0.05
+      min: 0.0001
+      max: 0.5
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: plot
+      title: "그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

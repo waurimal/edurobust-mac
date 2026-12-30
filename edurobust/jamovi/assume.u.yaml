@@ -1,0 +1,61 @@
+title: "가정 바꾸어 보기"
+name: assume
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+- type: VariableSupplier
+  persistentItems: true
+  stretchFactor: 1
+  children:
+  - type: TargetLayoutBox
+    label: "결과 변수"
+    children:
+    - type: VariablesListBox
+      name: dep
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "관심 변수"
+    children:
+    - type: VariablesListBox
+      name: z
+      isTarget: true
+      maxItemCount: 1
+  - type: TargetLayoutBox
+    label: "통제변수"
+    children:
+    - type: VariablesListBox
+      name: covs
+      isTarget: true
+  - type: TargetLayoutBox
+    label: "신뢰도를 바꿀 통제변수 (선택)"
+    children:
+    - type: VariablesListBox
+      name: rel
+      isTarget: true
+      maxItemCount: 1
+- type: LayoutBox
+  margin: large
+  children:
+  - type: CheckBox
+    name: outl
+  - type: CheckBox
+    name: miss
+  - type: ComboBox
+    name: who
+  - type: TextBox
+    name: deltas
+    format: string
+    width: large
+  - type: TextBox
+    name: rels
+    format: string
+    width: large
+  - type: TextBox
+    name: seed
+    format: number
+  - type: CheckBox
+    name: plot
+  - type: CheckBox
+    name: apa

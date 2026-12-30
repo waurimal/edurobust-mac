@@ -1,0 +1,94 @@
+---
+name: samplesize
+title: "검정력과 표본 크기"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "개인이나 군집을 두 집단으로 나누어 비교하는 연구에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
+options:
+    - name: data
+      type: Data
+    - name: design
+      title: "배정 단위"
+      type: List
+      options:
+        - name: ind
+          title: "개인"
+        - name: cluster
+          title: "군집"
+      default: ind
+    - name: solve
+      title: "구할 것"
+      type: List
+      options:
+        - name: n
+          title: "표본 크기"
+        - name: power
+          title: "검정력"
+        - name: mdes
+          title: "검출 가능한 효과크기"
+      default: n
+    - name: delta
+      title: "효과크기(표준편차 단위)"
+      type: Number
+      default: 0.3
+      min: 0.01
+      max: 5
+    - name: n
+      title: "전체 인원 또는 군집 수"
+      type: Integer
+      default: 200
+      min: 4
+      max: 1000000
+    - name: power
+      title: "목표 검정력"
+      type: Number
+      default: 0.8
+      min: 0.1
+      max: 0.99
+    - name: alpha
+      title: "유의수준"
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.2
+    - name: ptreat
+      title: "처치 집단의 비율(%)"
+      type: Number
+      default: 50
+      min: 5
+      max: 95
+    - name: r2w
+      title: "공변량의 R² (개인 수준)"
+      type: Number
+      default: 0
+      min: 0
+      max: 0.95
+    - name: m
+      title: "군집 크기"
+      type: Integer
+      default: 25
+      min: 1
+      max: 5000
+    - name: icc
+      title: "급내상관(ICC)"
+      type: Number
+      default: 0.15
+      min: 0
+      max: 0.9
+    - name: r2b
+      title: "공변량의 R² (군집 수준)"
+      type: Number
+      default: 0
+      min: 0
+      max: 0.95
+    - name: plot
+      title: "그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

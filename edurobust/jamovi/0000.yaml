@@ -1,0 +1,107 @@
+---
+title: 신뢰할 수 있는 양적연구 (EduRobust)
+name: edurobust
+version: 0.3.2
+jms: '1.0'
+authors:
+  - 곽현석
+maintainer: 곽현석
+date: '2026-12-29'
+type: R
+minApp: 2.7.0
+description: "「신뢰할 수 있는 양적연구 with jamovi & EduRobust 모듈」의 실습용 모듈."
+analyses:
+  - title: "우연의 세계"
+    name: chance
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 의심하기
+    menuTitle: "우연의 세계"
+    description: "두 집단을 비교하는 연구를 수천 편 모의로 하여, 유의한 결과 가운데 효과가 정말 있는 비율과 유의한 연구에서 효과크기가 부풀려지는 정도를 보여 준다. 자료가 필요 없다."
+  - title: "연구자의 자유도"
+    name: freedom
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 의심하기
+    menuTitle: "연구자의 자유도"
+    description: "효과가 없는데도 분석 방법을 이것저것 바꾸어 보면 유의한 결과가 얼마나 자주 나오는지 모의실험으로 보여 준다. 자료가 필요 없다."
+  - title: "검정력과 표본 크기"
+    name: samplesize
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 사전등록
+    menuTitle: "검정력과 표본 크기"
+    description: "개인이나 군집을 두 집단으로 나누어 비교하는 연구에 필요한 표본 크기, 검정력, 검출할 수 있는 가장 작은 효과크기를 구한다. 자료가 필요 없다."
+  - title: "동등성 검정"
+    name: equiv
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 사전등록
+    menuTitle: "동등성 검정"
+    description: "두 집단의 평균 차이가 의미 없을 만큼 작은지 두 번의 단측 검정(TOST)으로 확인한다. 유의하지 않다는 결과와 차이가 없다는 결론을 구별하게 돕는다."
+  - title: "가정 바꾸어 보기"
+    name: assume
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 민감도
+    menuTitle: "가정 바꾸어 보기"
+    description: "이상치, 결측, 측정오차에 대한 가정을 바꾸면 회귀계수가 얼마나 달라지는지 한 표에 모은다. 몇 사람을 빼면 결론이 바뀌는지도 찾는다."
+  - title: "재지 못한 변수의 민감도"
+    name: sens
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 민감도
+    menuTitle: "재지 못한 변수의 민감도"
+    description: "재지 못한 혼재변수가 얼마나 강해야 결론이 뒤집히는지 구한다. 부분 R²와 강건성 값, 관찰한 변수를 기준으로 한 가늠, 등고선 그림, E-값을 보여 준다."
+  - title: "결론을 뒤집는 조건"
+    name: overturn
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 민감도
+    menuTitle: "결론을 뒤집는 조건"
+    description: "결론이 뒤집히려면 무엇이 얼마나 필요한지 네 가지 지표(영향의 문턱값, 바꿔야 할 사례 수, 계수의 안정성, E-값)로 구한다. 자료 대신 논문에 실린 숫자를 넣어도 된다."
+  - title: "도구변수의 민감도"
+    name: ivsens
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 민감도
+    menuTitle: "도구변수의 민감도"
+    description: "도구변수 분석의 가정이 조금 깨지면 결론이 얼마나 달라지는지 구한다. 도구와 결과를 함께 움직이는 재지 못한 변수의 강건성 값과, 도구가 결과를 바로 바꾸는 경우를 보여 준다."
+  - title: "멀티버스와 명세곡선"
+    name: multiverse
+    ns: edurobust
+    category: analyses
+    menuGroup: EduRobust
+    menuSubgroup: 멀티버스
+    menuTitle: "멀티버스와 명세곡선"
+    description: "정당한 분석 선택지를 모두 조합하여 회귀분석을 되풀이하고, 관심 변수의 추정값이 선택에 따라 얼마나 달라지는지 명세곡선으로 보여 준다. 어느 결정이 결과를 크게 바꾸는지 견주고, 곡선 전체를 붓스트랩으로 검정한다."
+datasets:
+  - name: "방과후 독서 프로그램 (900명)"
+    path: reading_program.csv
+    description: "가상 자료. 참 효과 +3점. EduRobust > 멀티버스와 명세곡선."
+    tags:
+      - "1장, 12장"
+  - name: "동전으로 나눈 가짜 프로그램 (900명)"
+    path: coin_program.csv
+    description: "가상 자료. coin은 동전 던지기로 정한 가짜 처치라서 참 효과가 0이다. T-Tests로 분석한다."
+    tags:
+      - "3장"
+  - name: "지원의 두 번째 연구 (360명)"
+    path: second_study.csv
+    description: "가상 자료. 참 효과 +3점. 결과가 비어 있는 학생이 있고, alarm은 시험 중 화재 경보가 울린 학교이다."
+    tags:
+      - "6장, 7장, 15장"
+  - name: "추첨으로 정한 독서 프로그램 (800명)"
+    path: lottery.csv
+    description: "가상 자료. 참 효과 +3점. win은 추첨 당첨, letter는 손 글씨 편지를 받은 학생이다. EduRobust > 도구변수의 민감도."
+    tags:
+      - "10장"
+...

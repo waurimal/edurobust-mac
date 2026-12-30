@@ -1,0 +1,83 @@
+---
+name: ivsens
+title: "도구변수의 민감도"
+jrs: '1.1'
+items:
+    - name: msg
+      title: "알림"
+      type: Html
+      visible: false
+    - name: main
+      title: "도구변수 분석과 강건성 값"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "관계"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: rv
+          title: "RV(%)"
+          type: number
+        - name: rva
+          title: "RV, α = .05(%)"
+          type: number
+    - name: bound
+      title: "재지 못한 변수의 세기에 따른 95% 구간"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "재지 못한 변수"
+          type: text
+        - name: rd
+          title: "도구 부분 R²(%)"
+          type: number
+        - name: ry
+          title: "결과 부분 R²(%)"
+          type: number
+        - name: ci
+          title: "처치 효과의 95% 구간"
+          type: text
+        - name: z
+          title: "0을 포함하는가"
+          type: text
+    - name: excl
+      title: "도구가 결과를 바로 바꾼다면"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "바로 바꾸는 크기"
+          type: number
+        - name: est
+          title: "처치 효과의 추정값"
+          type: number
+        - name: ci
+          title: "95% 구간"
+          type: text
+    - name: gplot
+      title: "배제 조건이 깨진 정도에 따른 처치 효과"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 360
+      renderFun: .gplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

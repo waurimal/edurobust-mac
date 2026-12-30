@@ -1,0 +1,59 @@
+---
+name: equiv
+title: "동등성 검정"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "두 집단의 평균 차이가 의미 없을 만큼 작은지 두 번의 단측 검정(TOST)으로 확인한다. 유의하지 않다는 결과와 차이가 없다는 결론을 구별하게 돕는다."
+options:
+    - name: data
+      type: Data
+    - name: dep
+      title: "결과 변수"
+      type: Variable
+      suggested: [continuous, ordinal]
+      permitted: [numeric]
+      default: null
+    - name: group
+      title: "집단 변수"
+      type: Variable
+      suggested: [nominal, ordinal]
+      permitted: [factor, numeric]
+      default: null
+    - name: unit
+      title: "동등 범위의 단위"
+      type: List
+      options:
+        - name: raw
+          title: "원래 점수"
+        - name: d
+          title: "표준편차"
+      default: raw
+    - name: low
+      title: "의미 없을 만큼 작은 차이: 아래쪽"
+      type: Number
+      default: -3
+      min: -1000000
+      max: 1000000
+    - name: high
+      title: "의미 없을 만큼 작은 차이: 위쪽"
+      type: Number
+      default: 3
+      min: -1000000
+      max: 1000000
+    - name: alpha
+      title: "유의수준"
+      type: Number
+      default: 0.05
+      min: 0.001
+      max: 0.2
+    - name: plot
+      title: "그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

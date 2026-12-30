@@ -1,0 +1,77 @@
+---
+name: assume
+title: "가정 바꾸어 보기"
+jrs: '1.1'
+items:
+    - name: msg
+      title: "알림"
+      type: Html
+      visible: false
+    - name: tab
+      title: "가정을 바꾸었을 때의 추정값"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "가정"
+          type: text
+        - name: name
+          title: "방법"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: p
+          title: "p"
+          type: number
+          format: zto,pvalue
+        - name: n
+          title: "인원"
+          type: integer
+    - name: aplot
+      title: "가정에 따른 추정값"
+      type: Image
+      visible: (plot)
+      width: 640
+      height: 420
+      renderFun: .aplot
+    - name: few
+      title: "몇 사람을 빼면 결론이 바뀌는가"
+      type: Table
+      visible: (outl)
+      rows: 0
+      columns:
+        - name: q
+          title: "결론"
+          type: text
+        - name: v
+          title: "빼야 하는 사람"
+          type: text
+    - name: reltab
+      title: "통제변수의 신뢰도에 따른 추정값"
+      type: Table
+      visible: (rel)
+      rows: 0
+      columns:
+        - name: r
+          title: "신뢰도"
+          type: number
+        - name: est
+          title: "관심 변수의 추정값"
+          type: number
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

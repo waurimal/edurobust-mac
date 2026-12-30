@@ -1,0 +1,99 @@
+---
+name: sens
+title: "재지 못한 변수의 민감도"
+jrs: '1.1'
+items:
+    - name: msg
+      title: "알림"
+      type: Html
+      visible: false
+    - name: main
+      title: "처치효과와 강건성 값"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "처치"
+          type: text
+        - name: est
+          title: "추정값"
+          type: number
+        - name: se
+          title: "표준오차"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: t
+          title: "t"
+          type: number
+        - name: df
+          title: "자유도"
+          type: integer
+        - name: r2
+          title: "부분 R²(%)"
+          type: number
+        - name: rv
+          title: "RV(%)"
+          type: number
+        - name: rva
+          title: "RV, α = .05(%)"
+          type: number
+    - name: bound
+      title: "기준 변수로 가늠하기"
+      type: Table
+      visible: (bench)
+      rows: 0
+      columns:
+        - name: name
+          title: "혼재변수의 세기"
+          type: text
+        - name: rd
+          title: "처치 부분 R²(%)"
+          type: number
+        - name: ry
+          title: "결과 부분 R²(%)"
+          type: number
+        - name: est
+          title: "추정값"
+          type: number
+        - name: lo
+          title: "하한"
+          type: number
+          superTitle: "95% 신뢰구간"
+        - name: hi
+          title: "상한"
+          type: number
+          superTitle: "95% 신뢰구간"
+    - name: eval
+      title: "E-값"
+      type: Table
+      visible: (ev)
+      rows: 0
+      columns:
+        - name: name
+          title: "대상"
+          type: text
+        - name: d
+          title: "효과크기 d"
+          type: number
+        - name: e
+          title: "E-값"
+          type: number
+    - name: cplot
+      title: "혼재변수의 세기에 따른 추정값"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 420
+      renderFun: .cplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

@@ -1,0 +1,51 @@
+---
+name: freedom
+title: "연구자의 자유도"
+jrs: '1.1'
+items:
+    - name: one
+      title: "선택지를 하나씩만 쓸 때"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "선택지"
+          type: text
+        - name: k
+          title: "분석의 수"
+          type: integer
+        - name: r5
+          title: "p < .05 (%)"
+          type: number
+        - name: r1
+          title: "p < .01 (%)"
+          type: number
+    - name: cum
+      title: "선택지를 차례로 더할 때"
+      type: Table
+      rows: 0
+      columns:
+        - name: name
+          title: "선택지"
+          type: text
+        - name: k
+          title: "분석의 수"
+          type: integer
+        - name: r5
+          title: "p < .05 (%)"
+          type: number
+        - name: r1
+          title: "p < .01 (%)"
+          type: number
+    - name: cplot
+      title: "선택지를 더할 때 유의한 결과가 나오는 비율"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 340
+      renderFun: .cplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

@@ -1,0 +1,55 @@
+---
+name: chance
+title: "우연의 세계"
+jrs: '1.1'
+items:
+    - name: cross
+      title: "모의로 한 연구의 결과"
+      type: Table
+      rows: 0
+      columns:
+        - name: g
+          title: "연구"
+          type: text
+        - name: sig
+          title: "유의함"
+          type: integer
+        - name: ns
+          title: "유의하지 않음"
+          type: integer
+        - name: n
+          title: "모두"
+          type: integer
+    - name: summ
+      title: "유의한 결과를 얼마나 믿을 수 있는가"
+      type: Table
+      rows: 0
+      columns:
+        - name: q
+          title: "내용"
+          type: text
+        - name: sim
+          title: "모의 결과"
+          type: number
+        - name: th
+          title: "이론값"
+          type: number
+    - name: pplot
+      title: "p값의 분포"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 340
+      renderFun: .pplot
+    - name: eplot
+      title: "효과가 있는 연구에서 얻은 효과크기"
+      type: Image
+      visible: (plot)
+      width: 560
+      height: 340
+      renderFun: .eplot
+    - name: apaout
+      title: "논문용 결과(APA)"
+      type: Html
+      visible: (apa)
+...

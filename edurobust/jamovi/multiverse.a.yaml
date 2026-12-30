@@ -1,0 +1,162 @@
+---
+name: multiverse
+title: "멀티버스와 명세곡선"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "정당한 분석 선택지를 모두 조합하여 회귀분석을 되풀이하고, 관심 변수의 추정값이 선택에 따라 얼마나 달라지는지 명세곡선으로 보여 준다. 어느 결정이 결과를 크게 바꾸는지 견주고, 곡선 전체를 붓스트랩으로 검정한다."
+options:
+    - name: data
+      type: Data
+    - name: deps
+      title: "결과 변수 (여럿이면 갈림길)"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: xs
+      title: "관심 변수 (여럿이면 갈림길)"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: fixed
+      title: "항상 넣을 통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: covs
+      title: "넣거나 빼 볼 통제변수"
+      type: Variables
+      suggested: [continuous, ordinal, nominal]
+      permitted: [numeric, factor]
+      default: null
+    - name: cluster
+      title: "군집 변수 (선택)"
+      type: Variable
+      suggested: [id, nominal, ordinal]
+      permitted: [factor, numeric, id]
+      default: null
+    - name: mode
+      title: "통제변수 조합"
+      type: List
+      options:
+        - name: all
+          title: "모든 조합"
+        - name: drop1
+          title: "모두 넣고 하나씩 빼기"
+        - name: step
+          title: "적은 순서로 하나씩 더하기"
+        - name: two
+          title: "모두 빼기와 모두 넣기"
+      default: all
+    - name: excl
+      title: "함께 넣지 않을 변수 (예: a+b; c+d)"
+      type: String
+      default: ''
+    - name: o_none
+      title: "그대로 둔다"
+      type: Bool
+      default: true
+    - name: o_sd3
+      title: "평균 ± 3 표준편차 밖을 뺀다"
+      type: Bool
+      default: false
+    - name: o_sd25
+      title: "평균 ± 2.5 표준편차 밖을 뺀다"
+      type: Bool
+      default: false
+    - name: o_iqr
+      title: "사분위 범위의 1.5배 밖을 뺀다"
+      type: Bool
+      default: false
+    - name: o_wins
+      title: "양 끝 1%를 당긴다(윈저화)"
+      type: Bool
+      default: false
+    - name: m_cc
+      title: "모형마다 완전한 사례"
+      type: Bool
+      default: true
+    - name: m_same
+      title: "모든 후보가 완전한 사례"
+      type: Bool
+      default: false
+    - name: m_mi
+      title: "다중대체(20벌)"
+      type: Bool
+      default: false
+    - name: c_cr
+      title: "군집 강건 표준오차"
+      type: Bool
+      default: true
+    - name: c_ri
+      title: "무선절편 모형"
+      type: Bool
+      default: false
+    - name: c_fe
+      title: "군집 고정효과"
+      type: Bool
+      default: false
+    - name: std
+      title: "추정값의 단위"
+      type: List
+      options:
+        - name: raw
+          title: "원래 단위"
+        - name: y
+          title: "결과 변수만 표준화"
+        - name: both
+          title: "두 변수 모두 표준화"
+      default: raw
+    - name: hc
+      title: "이분산 강건 표준오차(군집 변수가 없을 때)"
+      type: Bool
+      default: false
+    - name: joint
+      title: "곡선 전체의 검정(붓스트랩)"
+      type: Bool
+      default: false
+    - name: reps
+      title: "붓스트랩 횟수"
+      type: Integer
+      default: 500
+      min: 100
+      max: 5000
+    - name: maxspec
+      title: "조합 수의 한도"
+      type: Integer
+      default: 1000
+      min: 10
+      max: 5000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: showcurve
+      title: "명세곡선"
+      type: Bool
+      default: true
+    - name: showdist
+      title: "추정값의 분포"
+      type: Bool
+      default: false
+    - name: showlist
+      title: "조합 목록"
+      type: Bool
+      default: false
+    - name: nshow
+      title: "목록에 보일 수"
+      type: Integer
+      default: 20
+      min: 5
+      max: 200
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...

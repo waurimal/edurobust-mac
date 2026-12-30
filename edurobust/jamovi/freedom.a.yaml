@@ -1,0 +1,72 @@
+---
+name: freedom
+title: "연구자의 자유도"
+menuGroup: EduRobust
+version: '0.3.2'
+jas: '1.2'
+description:
+    main: "효과가 없는데도 분석 방법을 이것저것 바꾸어 보면 유의한 결과가 얼마나 자주 나오는지 모의실험으로 보여 준다. 자료가 필요 없다."
+options:
+    - name: data
+      type: Data
+    - name: n
+      title: "집단마다 인원"
+      type: Integer
+      default: 20
+      min: 5
+      max: 500
+    - name: d
+      title: "참 효과크기"
+      type: Number
+      default: 0
+      min: 0
+      max: 3
+    - name: u_y
+      title: "결과 변수 둘 가운데 고르기"
+      type: Bool
+      default: true
+    - name: u_s
+      title: "사람을 더 모아 보기"
+      type: Bool
+      default: true
+    - name: u_x
+      title: "성별을 통제해 보기"
+      type: Bool
+      default: true
+    - name: u_w
+      title: "이상치를 빼 보기"
+      type: Bool
+      default: true
+    - name: add
+      title: "집단마다 더 모을 인원"
+      type: Integer
+      default: 10
+      min: 1
+      max: 500
+    - name: rho
+      title: "두 결과 변수의 상관"
+      type: Number
+      default: 0.5
+      min: 0
+      max: 0.99
+    - name: reps
+      title: "모의 연구의 수"
+      type: Integer
+      default: 5000
+      min: 500
+      max: 50000
+    - name: seed
+      title: "난수 시드"
+      type: Integer
+      default: 1234
+      min: 1
+      max: 999999
+    - name: plot
+      title: "그림"
+      type: Bool
+      default: true
+    - name: apa
+      title: "논문용 결과(APA)"
+      type: Bool
+      default: false
+...
