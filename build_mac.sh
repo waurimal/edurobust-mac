@@ -15,7 +15,12 @@ rm -rf "$WORK/build" "$WORK/temp"
 
 LOG="$(mktemp)"
 fail() { echo "::error title=EduRobust::$1 $(tail -40 "$LOG" | tr '\n' '|' | cut -c1-3500)"; exit 1; }
-Rscript -e 'options(timeout=900); if (!requireNamespace("jmvtools", quietly=TRUE)) install.packages("jmvtools", type="source", repos=c("https://repo.jamovi.org","https://cloud.r-project.org"))' >"$LOG" 2>&1 || fail "jmvtools install failed"
+# A CRAN mirror can list a new package before its file is there (404), so try again from other mirrors
+: >"$LOG"
+for CRAN in https://cloud.r-project.org https://cran.r-project.org https://packagemanager.posit.co/cran/latest; do
+  Rscript -e 'a <- commandArgs(TRUE); options(timeout=900); if (!requireNamespace("jmvtools", quietly=TRUE)) install.packages("jmvtools", type="source", repos=c("https://repo.jamovi.org", a[1])); if (!requireNamespace("jmvtools", quietly=TRUE)) quit(status=1)' "$CRAN" >>"$LOG" 2>&1 && break
+  echo "jmvtools: retrying with another mirror"; sleep 20
+done
 JMC="$(Rscript -e 'cat(system.file("node_modules/jamovi-compiler/index.js", package="jmvtools"))')"
 [ -f "$JMC" ] || fail "jmvtools not installed"
 # The node bundled with jmvtools is Apple-silicon only; on Intel use the installed node (https://nodejs.org)
